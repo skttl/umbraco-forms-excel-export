@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
     <AssemblyName>Umbraco.Community.Forms.ExcelExport</AssemblyName>
     <RootNamespace>Umbraco.Community.Forms.ExcelExport</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -26,6 +27,8 @@
     <PackageReference Include="SpreadCheetah" Version="1.28.0" />
     <PackageReference Include="Umbraco.Forms.Core" Version="$(UmbracoFormsVersion)" />
     <PackageReference Include="Umbraco.Forms.Core.Providers" Version="$(UmbracoFormsVersion)" />
+    <Content Update="appsettings-schema.Umbraco.Community.Forms.ExcelExport.json" Pack="true" PackagePath="/" />
+    <None Update="buildTransitive/Umbraco.Community.Forms.ExcelExport.targets" Pack="true" PackagePath="buildTransitive/Umbraco.Community.Forms.ExcelExport.targets" />
     <None Include="README.md" Pack="true" PackagePath="/" />
     <None Include="..\..\LICENSE" Pack="true" PackagePath="/" />
     <None Include="..\..\docs\logo.png" Pack="true" PackagePath="logo.png" />
