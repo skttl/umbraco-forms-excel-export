@@ -1,0 +1,5 @@
+<Project>
+  <ItemGroup>
+    <UmbracoJsonSchemaFiles Include="$(MSBuildThisFileDirectory)..\appsettings-schema.Umbraco.Community.Forms.ExcelExport.json" />
+  </ItemGroup>
+</Project>

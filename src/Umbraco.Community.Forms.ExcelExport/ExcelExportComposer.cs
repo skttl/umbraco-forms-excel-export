@@ -12,7 +12,7 @@ public sealed class ExcelExportComposer : IComposer
 {
     public void Compose(IUmbracoBuilder builder)
     {
-        builder.Services.Configure<ExcelExportOptions>(builder.Config.GetSection("FormsExcelExport"));
+        builder.Services.AddOptions<ExcelExportOptions>().Bind(builder.Config.GetSection(ExcelExportOptions.SectionName));
         builder.FormsExporters()
             .Add<ExcelExporter>()
             .Add<ExcelDisplayExporter>();

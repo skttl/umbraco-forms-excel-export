@@ -23,13 +23,18 @@ section to your site's `appsettings.json`:
 
 ```json
 {
-  "FormsExcelExport": {
-    "ExcelDateTimeFormat": "dd-mm-yyyy hh:mm:ss",
-    "DateTimeFormat": "dd-MM-yyyy HH:mm:ss"
+  "Umbraco": {
+    "Community": {
+      "FormsExcelExport": {
+        "ExcelDateTimeFormat": "dd-mm-yyyy hh:mm:ss",
+        "DateTimeFormat": "dd-MM-yyyy HH:mm:ss"
+      }
+    }
   }
 }
 ```
 
+The package registers both settings with the site's generated JSON schema for editor completion.
 Both settings are optional. `ExcelDateTimeFormat` uses Excel number-format
 syntax and defaults to `yyyy-mm-dd hh:mm:ss`. `DateTimeFormat` uses .NET
 date/time format strings with the invariant culture. Its default is the
