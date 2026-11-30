@@ -22,6 +22,8 @@ public abstract class ExcelExportTypeBase : ExportType
     private readonly IFieldPreValueSourceTypeService _fieldPreValueSourceTypeService;
     private readonly bool _displayValues;
 
+    internal ExcelExportOptions Options { get; init; } = new();
+
     protected ExcelExportTypeBase(
         IFormRecordSearcher recordSearcher,
         IFormService formService,
@@ -52,10 +54,7 @@ public abstract class ExcelExportTypeBase : ExportType
         var fields = form.AllFields.ToDictionary(field => field.Id);
         var prevalueMaps = await BuildPrevalueMapsAsync(form);
 
-        await using var spreadsheet = await Spreadsheet.CreateNewAsync(stream, new SpreadCheetahOptions
-        {
-            DefaultDateTimeFormat = NumberFormat.Custom("yyyy-mm-dd hh:mm:ss"),
-        });
+        await using var spreadsheet = await Spreadsheet.CreateNewAsync(stream, CreateSpreadsheetOptions());
         await spreadsheet.StartWorksheetAsync("Entries");
 
         var headers = schema.Select(item => ExcelCellFactory.SanitizeText(item.Name ?? string.Empty, "header")).ToArray();
@@ -120,7 +119,12 @@ public abstract class ExcelExportTypeBase : ExportType
         return maps;
     }
 
-    private Cell CreateCell(
+    internal SpreadCheetahOptions CreateSpreadsheetOptions() => new()
+    {
+        DefaultDateTimeFormat = NumberFormat.Custom(Options.ExcelDateTimeFormat),
+    };
+
+    internal Cell CreateCell(
         object? value,
         Field? field,
         EntrySearchResultSchema schema,
@@ -131,13 +135,13 @@ public abstract class ExcelExportTypeBase : ExportType
             return ExcelCellFactory.CreateTextCell(ToText(value, field, schema, prevalueMaps), schema.Name);
         }
 
-        var fieldType = field is null ? null : _fieldTypeStorage.GetFieldTypeByField(field);
-        var dataType = fieldType?.DataType;
-
-        if (dataType == FieldDataType.DateTime && value is DateTime dateTime)
+        if (value is DateTime dateTime)
         {
             return ExcelCellFactory.CreateDateCell(dateTime);
         }
+
+        var fieldType = field is null ? null : _fieldTypeStorage.GetFieldTypeByField(field);
+        var dataType = fieldType?.DataType;
 
         if (dataType == FieldDataType.Bit && value is bool boolean)
         {
@@ -175,7 +179,9 @@ public abstract class ExcelExportTypeBase : ExportType
                 return caption;
             }
 
-            return text;
+            return item is DateTime dateTime
+                ? dateTime.ToString(Options.DateTimeFormat, CultureInfo.InvariantCulture)
+                : text;
         });
 
         return string.Join(", ", textValues);

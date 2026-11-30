@@ -8,6 +8,47 @@ namespace Umbraco.Community.Forms.ExcelExport.Tests;
 
 public class ExcelCellFactoryTests
 {
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task SystemTimestampUsesExportDateFormat(bool displayValues)
+    {
+        var options = Microsoft.Extensions.Options.Options.Create(new ExcelExportOptions
+        {
+            DateTimeFormat = "dd-MM-yyyy HH:mm:ss",
+            ExcelDateTimeFormat = "dd-mm-yyyy hh:mm:ss",
+        });
+        ExcelExportTypeBase exporter = displayValues
+            ? new ExcelDisplayValuesExport(null!, null!, null!, null!, null!, options)
+            : new Export.ExcelExport(null!, null!, null!, null!, null!, options);
+        var timestamp = new DateTime(2024, 5, 16, 9, 49, 54);
+        var cell = exporter.CreateCell(timestamp, null, new() { Name = "Created" }, new Dictionary<Guid, Dictionary<string, string>>());
+
+        await using var output = new MemoryStream();
+        await using (var spreadsheet = await Spreadsheet.CreateNewAsync(output, exporter.CreateSpreadsheetOptions()))
+        {
+            await spreadsheet.StartWorksheetAsync("Entries");
+            await spreadsheet.AddRowAsync(new[] { cell });
+            await spreadsheet.FinishAsync();
+        }
+
+        output.Position = 0;
+        using var document = SpreadsheetDocument.Open(output, false);
+        var workbook = document.WorkbookPart!;
+        var saved = workbook.WorksheetParts.Single().Worksheet!.Descendants<OpenXmlCell>().Single();
+        if (displayValues)
+        {
+            Assert.Equal("16-05-2024 09:49:54", saved.InlineString!.InnerText);
+            return;
+        }
+
+        Assert.Equal(timestamp.ToOADate(), double.Parse(saved.CellValue!.Text, System.Globalization.CultureInfo.InvariantCulture), 8);
+        var styles = workbook.WorkbookStylesPart!.Stylesheet!;
+        var style = styles.CellFormats!.Elements<CellFormat>().ElementAt((int)saved.StyleIndex!.Value);
+        var format = styles.NumberingFormats!.Elements<NumberingFormat>().Single(x => x.NumberFormatId!.Value == style.NumberFormatId!.Value);
+        Assert.Equal("dd-mm-yyyy hh:mm:ss", format.FormatCode!.Value);
+    }
+
     [Fact]
     public void SanitizeTextRemovesXmlControlCharacters()
     {

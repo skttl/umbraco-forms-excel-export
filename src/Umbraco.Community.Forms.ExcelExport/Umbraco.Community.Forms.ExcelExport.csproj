@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
     <AssemblyName>Umbraco.Community.Forms.ExcelExport</AssemblyName>
     <RootNamespace>Umbraco.Community.Forms.ExcelExport</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

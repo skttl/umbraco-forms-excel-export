@@ -17,7 +17,7 @@
       "alias": "UmbracoCommunityFormsExcelExport.Localization.DaDk",
       "name": "Danish",
       "meta": {
-        "culture": "da-DK"
+        "culture": "da"
       },
       "js": "/App_Plugins/UmbracoCommunityFormsExcelExport/lang/da-DK.js"
     }
