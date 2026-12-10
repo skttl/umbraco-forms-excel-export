@@ -22,6 +22,9 @@
   <PropertyGroup Condition="'$(UmbracoFormsMajor)' == '18'">
     <PackageVersion Condition="'$(PackageVersion)' == ''">18.0.0-local</PackageVersion>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(UmbracoFormsMajor)' == '19'">
+    <PackageVersion Condition="'$(PackageVersion)' == ''">19.0.0-local</PackageVersion>
+  </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="SpreadCheetah" Version="1.28.0" />

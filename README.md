@@ -55,6 +55,7 @@ exported as supplied.
 
 - Package version 17.x supports Umbraco Forms 17.
 - Package version 18.x supports Umbraco Forms 18.
+- Package version 19.x supports Umbraco Forms 19 on .NET 11.
 
 Install the package version that matches the major version of Umbraco Forms in
 your site.

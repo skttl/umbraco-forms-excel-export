@@ -4,9 +4,11 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UmbracoFormsMajor Condition="'$(UmbracoFormsMajor)' == ''">18</UmbracoFormsMajor>
+    <UmbracoFormsMajor Condition="'$(UmbracoFormsMajor)' == ''">19</UmbracoFormsMajor>
+    <TargetFramework Condition="'$(UmbracoFormsMajor)' == '19'">net11.0</TargetFramework>
     <UmbracoFormsVersion Condition="'$(UmbracoFormsMajor)' == '17'">17.0.0</UmbracoFormsVersion>
     <UmbracoFormsVersion Condition="'$(UmbracoFormsMajor)' == '18'">18.0.0</UmbracoFormsVersion>
+    <UmbracoFormsVersion Condition="'$(UmbracoFormsMajor)' == '19'">19.0.0</UmbracoFormsVersion>
     <ContinuousIntegrationBuild Condition="'$(ContinuousIntegrationBuild)' == ''">false</ContinuousIntegrationBuild>
     <Deterministic>true</Deterministic>
     <RepositoryUrl>https://github.com/skttl/umbraco-forms-excel-export</RepositoryUrl>
